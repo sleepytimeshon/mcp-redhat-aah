@@ -1,0 +1,43 @@
+{
+  "name": "mcp-redhat-aah",
+  "version": "1.0.0",
+  "description": "MCP server for Ansible collection documentation on Red Hat Automation Hub and Ansible Galaxy",
+  "type": "module",
+  "bin": {
+    "mcp-redhat-aah": "src/index.js"
+  },
+  "main": "./src/index.js",
+  "engines": {
+    "node": ">=18.14.1"
+  },
+  "files": [
+    "src",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node test/smoke.mjs && node test/unit.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "redhat",
+    "ansible",
+    "automation-hub",
+    "galaxy",
+    "collections"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sleepytimeshon/mcp-redhat-aah.git"
+  },
+  "homepage": "https://github.com/sleepytimeshon/mcp-redhat-aah#readme",
+  "bugs": {
+    "url": "https://github.com/sleepytimeshon/mcp-redhat-aah/issues"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  }
+}

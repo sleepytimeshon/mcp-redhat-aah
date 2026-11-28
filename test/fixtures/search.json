@@ -1,0 +1,8 @@
+{
+  "meta": {"count": 3},
+  "links": {"first": null, "previous": null, "next": null, "last": null},
+  "data": [
+    {"repository": {"name": "published"}, "collection_version": {"namespace": "example", "name": "demo", "version": "2.1.0", "requires_ansible": ">=2.16.0", "description": "A synthetic collection for tests.", "tags": [{"name": "demo"}]}, "is_highest": true, "is_deprecated": false, "is_signed": true},
+    {"repository": {"name": "validated"}, "collection_version": {"namespace": "example", "name": "patterns", "version": "1.0.0", "description": "Validated patterns.", "tags": []}, "is_highest": true, "is_deprecated": true, "is_signed": false}
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "docs_blob": {
+    "collection_readme": {
+      "name": "README.md",
+      "html": "<h1>Demo Collection</h1><p>Intro text.</p><h2>Installation</h2><pre><code># not a heading\nansible-galaxy collection install example.demo</code></pre><h2>Usage</h2><p>Use <a href=\"docs/guide.md\">the guide</a>.</p><h3>Advanced usage</h3><p>Deep detail.</p><h2>License</h2><p>GPL</p>"
+    },
+    "documentation_files": [
+      {
+        "name": "guide.md",
+        "html": "<h1>Guide</h1><h2>Setup</h2><p>Setup steps.</p>"
+      }
+    ],
+    "contents": [
+      {
+        "content_name": "widget",
+        "content_type": "module",
+        "readme_file": null,
+        "readme_html": null,
+        "doc_strings": {
+          "doc": {
+            "module": "widget",
+            "short_description": "Manage widgets",
+            "description": [
+              "Creates and removes I(widgets) with C(widgetctl).",
+              "See M(example.demo.gadget) and O(example.demo.gadget#module:size)."
+            ],
+            "version_added": "1.0.0",
+            "version_added_collection": "example.demo",
+            "requirements": [
+              "widgetctl >= 2"
+            ],
+            "author": [
+              "Example Author (@example)"
+            ],
+            "notes": [
+              "Check mode is supported. L(Docs,https://example.invalid)."
+            ],
+            "seealso": [
+              {
+                "module": "example.demo.gadget",
+                "description": "Manage gadgets"
+              },
+              {
+                "name": "Upstream",
+                "link": "https://example.invalid/up",
+                "description": "Upstream docs"
+              }
+            ],
+            "attributes": {
+              "check_mode": {
+                "support": "full",
+                "description": "Can run in check mode."
+              }
+            },
+            "options": [
+              {
+                "name": "state",
+                "type": "str",
+                "default": "present",
+                "choices": [
+                  "present",
+                  "absent"
+                ],
+                "description": "Desired state."
+              },
+              {
+                "name": "name",
+                "type": "str",
+                "required": true,
+                "aliases": [
+                  "widget_name"
+                ],
+                "description": [
+                  "Widget name."
+                ]
+              },
+              {
+                "name": "label",
+                "type": "str",
+                "default": "",
+                "description": "Optional label."
+              },
+              {
+                "name": "provider",
+                "type": "dict",
+                "description": "Connection details.",
+                "suboptions": [
+                  {
+                    "name": "host",
+                    "type": "str",
+                    "required": true,
+                    "aliases": [
+                      "server"
+                    ],
+                    "description": "API host."
+                  },
+                  {
+                    "name": "port",
+                    "type": "int",
+                    "default": 443,
+                    "description": "API port.",
+                    "version_added": "2.1.0",
+                    "version_added_collection": "example.demo"
+                  }
+                ]
+              },
+              {
+                "name": "mode",
+                "type": "str",
+                "choices": {
+                  "fast": "Skip validation.",
+                  "safe": "Validate first."
+                },
+                "description": "Run mode."
+              }
+            ]
+          },
+          "examples": "\n- name: Create a widget\n  example.demo.widget:\n    name: w1\n",
+          "return": [
+            {
+              "name": "widget",
+              "type": "dict",
+              "returned": "success",
+              "description": "The widget.",
+              "contains": [
+                {
+                  "name": "id",
+                  "type": "int",
+                  "returned": "always",
+                  "description": "Widget ID.",
+                  "sample": 7
+                }
+              ]
+            }
+          ],
+          "metadata": null
+        }
+      },
+      {
+        "content_name": "widget",
+        "content_type": "action",
+        "doc_strings": {},
+        "readme_file": null,
+        "readme_html": null
+      },
+      {
+        "content_name": "server",
+        "content_type": "role",
+        "doc_strings": {},
+        "readme_file": "README.md",
+        "readme_html": "<h1>server role</h1><h2>Role Variables</h2><p>See the spec.</p>"
+      },
+      {
+        "content_name": "client",
+        "content_type": "role",
+        "doc_strings": {},
+        "readme_file": "README.md",
+        "readme_html": "<h1>client role</h1>"
+      },
+      {
+        "content_name": "hosts",
+        "content_type": "inventory",
+        "readme_file": null,
+        "readme_html": null,
+        "doc_strings": {
+          "doc": {
+            "name": "hosts",
+            "short_description": "Demo inventory source",
+            "description": "Reads hosts.",
+            "options": [
+              {
+                "name": "plugin",
+                "type": "str",
+                "required": true,
+                "choices": [
+                  "example.demo.hosts"
+                ],
+                "description": "Plugin name.",
+                "env": [
+                  {
+                    "name": "DEMO_PLUGIN"
+                  }
+                ]
+              }
+            ]
+          },
+          "examples": "plugin: example.demo.hosts",
+          "return": null,
+          "metadata": null
+        }
+      },
+      {
+        "content_name": "common",
+        "content_type": "module_utils",
+        "doc_strings": {},
+        "readme_file": null,
+        "readme_html": null
+      },
+      {
+        "content_name": "nodoc",
+        "content_type": "inventory",
+        "doc_strings": null,
+        "readme_file": null,
+        "readme_html": null
+      }
+    ]
+  }
+}

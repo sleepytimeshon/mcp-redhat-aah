@@ -1,0 +1,95 @@
+{
+  "version": "2.1.0",
+  "created_at": "2026-02-01T00:00:00Z",
+  "requires_ansible": ">=2.16.0",
+  "artifact": {
+    "filename": "example-demo-2.1.0.tar.gz",
+    "size": 2048
+  },
+  "download_url": "https://console.redhat.com/api/automation-hub/v3/plugin/ansible/content/published/collections/artifacts/example-demo-2.1.0.tar.gz",
+  "namespace": {
+    "name": "example"
+  },
+  "name": "demo",
+  "signatures": [
+    {
+      "signature": "x"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Example Author"
+    ],
+    "contents": [
+      {
+        "name": "widget",
+        "description": "Manage widgets",
+        "content_type": "module"
+      },
+      {
+        "name": "server",
+        "description": "Configure the demo server",
+        "content_type": "role"
+      },
+      {
+        "name": "client",
+        "description": "Configure the demo client",
+        "content_type": "role"
+      },
+      {
+        "name": "hosts",
+        "description": "Demo inventory source",
+        "content_type": "inventory"
+      },
+      {
+        "name": "common",
+        "description": null,
+        "content_type": "module_utils"
+      },
+      {
+        "name": "nodoc",
+        "description": null,
+        "content_type": "inventory"
+      }
+    ],
+    "dependencies": {
+      "ansible.utils": ">=3.0.0"
+    },
+    "description": "A synthetic collection for tests.",
+    "documentation": "https://example.invalid/docs",
+    "homepage": null,
+    "issues": "https://example.invalid/issues",
+    "license": [
+      "GPL-3.0-or-later"
+    ],
+    "repository": "https://example.invalid/repo",
+    "tags": [
+      "demo",
+      "test"
+    ]
+  },
+  "files": {
+    "files": [
+      {
+        "name": "roles/server/meta/argument_specs.yml",
+        "ftype": "file"
+      },
+      {
+        "name": "roles/server/defaults/main.yml",
+        "ftype": "file"
+      },
+      {
+        "name": "roles/client/defaults/main.yml",
+        "ftype": "file"
+      },
+      {
+        "name": "plugins/modules/widget.py",
+        "ftype": "file"
+      },
+      {
+        "name": "plugins/inventory/nodoc.py",
+        "ftype": "file"
+      }
+    ]
+  }
+}
