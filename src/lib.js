@@ -61,7 +61,7 @@ let cachedToken = null;
 let tokenExpiry = 0;
 
 export function hasToken() {
-  return Boolean(process.env.AAH_TOKEN);
+  return Boolean(process.env.CONSOLE_TOKEN);
 }
 
 export function clearTokenCache() {
@@ -69,16 +69,16 @@ export function clearTokenCache() {
   tokenExpiry = 0;
 }
 
-// Exchange the Automation Hub offline token (AAH_TOKEN) for a short-lived access token
+// Exchange the Automation Hub offline token (CONSOLE_TOKEN) for a short-lived access token
 export async function getAccessToken() {
   if (cachedToken && Date.now() < tokenExpiry) {
     return cachedToken;
   }
 
-  const offlineToken = process.env.AAH_TOKEN;
+  const offlineToken = process.env.CONSOLE_TOKEN;
   if (!offlineToken) {
     throw new Error(
-      `AAH_TOKEN is not set. The Red Hat Automation Hub sources (published, validated) need an Automation Hub offline token from ${TOKEN_PAGE}. The galaxy source (community Galaxy) works without one.`,
+      `CONSOLE_TOKEN is not set. The Red Hat Automation Hub sources (published, validated) need an Automation Hub offline token from ${TOKEN_PAGE}. The galaxy source (community Galaxy) works without one.`,
     );
   }
 
@@ -95,7 +95,7 @@ export async function getAccessToken() {
   if (!res.ok) {
     const text = await res.text();
     throw new Error(
-      `Token exchange failed (${res.status}): ${apiErrorText(text)}. AAH_TOKEN must be an Automation Hub offline token from ${TOKEN_PAGE} (tokens expire after 30 days unused, and loading a new one revokes the old one).`,
+      `Token exchange failed (${res.status}): ${apiErrorText(text)}. CONSOLE_TOKEN must be an Automation Hub offline token from ${TOKEN_PAGE} (tokens expire after 30 days unused, and loading a new one revokes the old one).`,
     );
   }
 

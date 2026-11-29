@@ -27,11 +27,11 @@ An MCP server for Ansible collection documentation. It reads collections from Re
 
 | Source | Content | Host | Token |
 |--------|---------|------|-------|
-| `published` | Red Hat Certified collections | console.redhat.com | `AAH_TOKEN` |
-| `validated` | Ansible validated content | console.redhat.com | `AAH_TOKEN` |
+| `published` | Red Hat Certified collections | console.redhat.com | `CONSOLE_TOKEN` |
+| `validated` | Ansible validated content | console.redhat.com | `CONSOLE_TOKEN` |
 | `galaxy` | Community collections | galaxy.ansible.com | none |
 
-`searchCollections` searches `published` and `validated` when `AAH_TOKEN` is set, otherwise `galaxy`. Pass `sources` to choose. The other tools default to `published` with a token and to `galaxy` without one, or use the source of `url`.
+`searchCollections` searches `published` and `validated` when `CONSOLE_TOKEN` is set, otherwise `galaxy`. Pass `sources` to choose. The other tools default to `published` with a token and to `galaxy` without one, or use the source of `url`.
 
 ## Role Documentation
 
@@ -79,12 +79,12 @@ Error messages name what does exist: the collection's files, headings, content i
 Set your Automation Hub offline token in your shell profile:
 
 ```bash
-export AAH_TOKEN="your-automation-hub-offline-token"
+export CONSOLE_TOKEN="your-automation-hub-offline-token"
 ```
 
 This is the token `ansible-galaxy` uses for console.redhat.com. It is not the Red Hat API token from access.redhat.com/management/api that the other Red Hat MCP servers use in `REDHAT_TOKEN`; the two are issued to different SSO clients and are not interchangeable.
 
-In enterprise environments, provide `AAH_TOKEN` through your secrets management solution (e.g. HashiCorp Vault, Kubernetes secrets, or your CI platform's secret variables) rather than shell profiles.
+In enterprise environments, provide `CONSOLE_TOKEN` through your secrets management solution (e.g. HashiCorp Vault, Kubernetes secrets, or your CI platform's secret variables) rather than shell profiles.
 
 The token expires if it is not used for 30 days, and loading a new token on the token page revokes the old one.
 
@@ -106,7 +106,7 @@ Add to `~/.gemini/settings.json`:
       "command": "npx",
       "args": ["-y", "mcp-redhat-aah"],
       "env": {
-        "AAH_TOKEN": "$AAH_TOKEN"
+        "CONSOLE_TOKEN": "$CONSOLE_TOKEN"
       }
     }
   }
@@ -119,7 +119,7 @@ Add to `~/.gemini/settings.json`:
 # Add a connection for the Automation Hub token
 orchestrate connections add --app-id "redhat-aah"
 orchestrate connections configure --app-id redhat-aah --env draft --kind key_value --type team --url "https://console.redhat.com"
-orchestrate connections set-credentials --app-id "redhat-aah" --env draft -e AAH_TOKEN=your-automation-hub-offline-token
+orchestrate connections set-credentials --app-id "redhat-aah" --env draft -e CONSOLE_TOKEN=your-automation-hub-offline-token
 
 # Import the MCP toolkit
 orchestrate toolkits import --kind mcp \
@@ -138,11 +138,11 @@ To make the server available in every project, add it at user scope:
 
 ```bash
 claude mcp add redhat-aah --scope user \
-  -e AAH_TOKEN="$AAH_TOKEN" \
+  -e CONSOLE_TOKEN="$CONSOLE_TOKEN" \
   -- npx -y mcp-redhat-aah
 ```
 
-This stores the token's value in `~/.claude.json`. To keep the token out of configuration files, add the server to a project's `.mcp.json` instead; Claude Code expands `${AAH_TOKEN}` from the environment when it starts the server:
+This stores the token's value in `~/.claude.json`. To keep the token out of configuration files, add the server to a project's `.mcp.json` instead; Claude Code expands `${CONSOLE_TOKEN}` from the environment when it starts the server:
 
 ```json
 {
@@ -151,7 +151,7 @@ This stores the token's value in `~/.claude.json`. To keep the token out of conf
       "command": "npx",
       "args": ["-y", "mcp-redhat-aah"],
       "env": {
-        "AAH_TOKEN": "${AAH_TOKEN}"
+        "CONSOLE_TOKEN": "${CONSOLE_TOKEN}"
       }
     }
   }
@@ -172,7 +172,7 @@ Add to `.vscode/mcp.json` in your workspace:
       "command": "npx",
       "args": ["-y", "mcp-redhat-aah"],
       "env": {
-        "AAH_TOKEN": "${env:AAH_TOKEN}"
+        "CONSOLE_TOKEN": "${env:CONSOLE_TOKEN}"
       }
     }
   }
@@ -190,7 +190,7 @@ Add to `.cursor/mcp.json` in your workspace, or `~/.cursor/mcp.json` for all wor
       "command": "npx",
       "args": ["-y", "mcp-redhat-aah"],
       "env": {
-        "AAH_TOKEN": "${env:AAH_TOKEN}"
+        "CONSOLE_TOKEN": "${env:CONSOLE_TOKEN}"
       }
     }
   }
@@ -199,7 +199,7 @@ Add to `.cursor/mcp.json` in your workspace, or `~/.cursor/mcp.json` for all wor
 
 ## Authentication
 
-`AAH_TOKEN` is optional. Without it, only the `galaxy` source works. The console.redhat.com sources answer every unauthenticated request with 401, and the tools say where to get a token.
+`CONSOLE_TOKEN` is optional. Without it, only the `galaxy` source works. The console.redhat.com sources answer every unauthenticated request with 401, and the tools say where to get a token.
 
 With a token, the server exchanges it at Red Hat SSO (`client_id=cloud-services`, as `ansible-galaxy` does) for a short-lived bearer token, which it caches and exchanges again if the API rejects it. The bearer token goes only to console.redhat.com. Collection artifact downloads follow redirects manually and never send it to another host. Galaxy requests carry no credentials. API requests time out after 30 seconds and artifact downloads after 120 seconds.
 

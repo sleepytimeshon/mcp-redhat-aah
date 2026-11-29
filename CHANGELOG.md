@@ -4,6 +4,11 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-11-29
+
+### Changed
+- Breaking: the Automation Hub offline token is read from `CONSOLE_TOKEN` instead of `AAH_TOKEN`. Rename the variable in your shell profile or MCP client configuration; `AAH_TOKEN` is no longer read.
+
 ## [1.0.0] - 2026-11-28
 
 ### Added
@@ -16,5 +21,6 @@ All notable changes to this project are documented in this file. The format is b
 - Collection web page URLs from galaxy.ansible.com and console.redhat.com are accepted in place of collection, source, and version.
 - `AAH_TOKEN` authentication (an Automation Hub offline token) for the console.redhat.com sources; Galaxy needs no token.
 
-[Unreleased]: https://github.com/sleepytimeshon/mcp-redhat-aah/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/sleepytimeshon/mcp-redhat-aah/compare/v2.0.0...HEAD
+[2.0.0]: https://www.npmjs.com/package/mcp-redhat-aah/v/2.0.0
 [1.0.0]: https://www.npmjs.com/package/mcp-redhat-aah/v/1.0.0

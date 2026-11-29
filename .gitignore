@@ -7,6 +7,6 @@ node_modules/
 # npm debug logs
 npm-debug.log*
 
-# Local environment files may hold AAH_TOKEN; credentials never belong in Git
+# Local environment files may hold CONSOLE_TOKEN; credentials never belong in Git
 .env
 .env.*

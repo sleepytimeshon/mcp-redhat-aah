@@ -35,7 +35,7 @@ const paginationSchema = {
 const sourceSchema = z
   .enum(SOURCE_NAMES)
   .optional()
-  .describe("Where the collection lives: 'published' (Red Hat Certified, console.redhat.com), 'validated' (Ansible validated content, console.redhat.com), or 'galaxy' (community, galaxy.ansible.com). The console sources need AAH_TOKEN. Default: published with AAH_TOKEN set, galaxy without, or the source of `url`.");
+  .describe("Where the collection lives: 'published' (Red Hat Certified, console.redhat.com), 'validated' (Ansible validated content, console.redhat.com), or 'galaxy' (community, galaxy.ansible.com). The console sources need CONSOLE_TOKEN. Default: published with CONSOLE_TOKEN set, galaxy without, or the source of `url`.");
 
 const collectionSchema = {
   collection: z.string().optional().describe("Collection as namespace.name, for example 'community.crypto' or 'redhat.rhel_system_roles'"),
@@ -53,13 +53,13 @@ const textResult = (text) => ({ content: [{ type: "text", text }] });
 
 const server = new McpServer({
   name: "mcp-redhat-aah",
-  version: "1.0.0",
+  version: "2.0.0",
 });
 
 server.registerTool(
   "searchCollections",
   {
-    description: "Search Ansible collections on Red Hat Automation Hub (Certified and Validated content) and community Galaxy by keywords, namespace, name, and tags. Returns each match's namespace.name, version, source, description, tags, and required ansible-core. Default sources: published and validated with AAH_TOKEN set, galaxy without.",
+    description: "Search Ansible collections on Red Hat Automation Hub (Certified and Validated content) and community Galaxy by keywords, namespace, name, and tags. Returns each match's namespace.name, version, source, description, tags, and required ansible-core. Default sources: published and validated with CONSOLE_TOKEN set, galaxy without.",
     inputSchema: {
       keywords: z.string().optional().describe("Full-text keywords matched against names, descriptions, tags, and content names, for example 'acme certificate' or 'idm'"),
       namespace: z.string().optional().describe("Exact namespace, for example 'redhat', 'ansible', 'community', 'cisco'"),

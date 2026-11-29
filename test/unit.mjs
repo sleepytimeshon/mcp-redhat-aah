@@ -193,7 +193,7 @@ function reset() {
   clearTokenCache();
 }
 
-process.env.AAH_TOKEN = "offline-test-token";
+process.env.CONSOLE_TOKEN = "offline-test-token";
 
 // --- URLs and targets ---
 
@@ -333,14 +333,14 @@ await test("apiRequest sends the token to console only and retries a 401 once", 
   assert.equal(g.headers.Authorization, undefined);
 });
 
-await test("apiRequest without AAH_TOKEN names the token page", async () => {
+await test("apiRequest without CONSOLE_TOKEN names the token page", async () => {
   reset();
-  const saved = process.env.AAH_TOKEN;
-  delete process.env.AAH_TOKEN;
+  const saved = process.env.CONSOLE_TOKEN;
+  delete process.env.CONSOLE_TOKEN;
   try {
     await assert.rejects(apiRequest(SOURCES.validated, "v3/"), /console\.redhat\.com\/ansible\/automation-hub\/token/);
   } finally {
-    process.env.AAH_TOKEN = saved;
+    process.env.CONSOLE_TOKEN = saved;
   }
 });
 
