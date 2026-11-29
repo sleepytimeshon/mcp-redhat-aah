@@ -4,6 +4,11 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-11-29
+
+### Changed
+- `getCollectionDocs` and `getContentDoc` accept `section` in any case, for example `Modules` or `Parameters` as the headings print them.
+
 ## [2.0.0] - 2026-11-29
 
 ### Changed
@@ -21,6 +26,7 @@ All notable changes to this project are documented in this file. The format is b
 - Collection web page URLs from galaxy.ansible.com and console.redhat.com are accepted in place of collection, source, and version.
 - `AAH_TOKEN` authentication (an Automation Hub offline token) for the console.redhat.com sources; Galaxy needs no token.
 
-[Unreleased]: https://github.com/sleepytimeshon/mcp-redhat-aah/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/sleepytimeshon/mcp-redhat-aah/compare/v2.1.0...HEAD
+[2.1.0]: https://www.npmjs.com/package/mcp-redhat-aah/v/2.1.0
 [2.0.0]: https://www.npmjs.com/package/mcp-redhat-aah/v/2.0.0
 [1.0.0]: https://www.npmjs.com/package/mcp-redhat-aah/v/1.0.0

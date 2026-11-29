@@ -12,7 +12,7 @@ import {
   SECTIONS,
 } from "./docs.js";
 import { defaultSearchSources, resolveTarget } from "./hub.js";
-import { DEFAULT_CHUNK, paginate, SOURCE_NAMES } from "./lib.js";
+import { caseInsensitiveEnum, DEFAULT_CHUNK, paginate, SOURCE_NAMES } from "./lib.js";
 import { CONTENT_SECTIONS } from "./render.js";
 
 const paginationSchema = {
@@ -53,7 +53,7 @@ const textResult = (text) => ({ content: [{ type: "text", text }] });
 
 const server = new McpServer({
   name: "mcp-redhat-aah",
-  version: "2.0.0",
+  version: "2.1.0",
 });
 
 server.registerTool(
@@ -102,7 +102,9 @@ server.registerTool(
     description: `The documentation index of a collection, like its web Documentation page: the README and documentation files (with heading outlines), then its contents grouped into Modules, Plugins (by plugin type), Inventory, Role, Playbooks, Doc_fragments, and Module_utils, each with its short description. Use it to find what a collection provides before reading an item with getContentDoc or a file with getDocumentationFile. ${UNTRUSTED}`,
     inputSchema: {
       ...collectionSchema,
-      section: z.enum(SECTIONS).optional().describe("Only this part of the index. Default: all."),
+      section: caseInsensitiveEnum(SECTIONS)
+        .optional()
+        .describe("Only this part of the index, case-insensitive. Default: all."),
       ...paginationSchema,
     },
     annotations: { readOnlyHint: true, openWorldHint: true },
@@ -140,7 +142,7 @@ server.registerTool(
       ...collectionSchema,
       contentName: z.string().optional().describe("Module, plugin, or role name, for example 'acme_account', or fully qualified as 'community.crypto.acme_account' (then collection may be omitted)"),
       contentType: z.string().optional().describe("Content type when a name is ambiguous: module, role, inventory, lookup, filter, test, callback, connection, become, cache, cliconf, httpapi, netconf, shell, strategy, terminal, vars, action, doc_fragments, module_utils, playbook"),
-      section: z.enum(CONTENT_SECTIONS).optional().default("all").describe("Part to return: all (default), synopsis, parameters, attributes, notes, seealso, examples, return; readme for roles (parameters is a role's argument spec)"),
+      section: caseInsensitiveEnum(CONTENT_SECTIONS).optional().default("all").describe("Part to return, case-insensitive: all (default), synopsis, parameters, attributes, notes, seealso, examples, return; readme for roles (parameters is a role's argument spec)"),
       option: z.string().optional().describe("One parameter by dotted path through suboptions, for example 'provider.host' (matches aliases). With section=return, a return value by path through contains. For roles, an argument spec option or a default variable."),
       entryPoint: z.string().optional().describe("Roles only: limit the argument spec to this entry point, for example 'main'"),
       ...paginationSchema,

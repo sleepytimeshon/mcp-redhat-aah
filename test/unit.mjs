@@ -5,6 +5,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { gzipSync } from "node:zlib";
+import { z } from "zod";
 import {
   editDistance,
   formatCollection,
@@ -13,10 +14,11 @@ import {
   formatDocumentationFile,
   formatSearch,
   normalizeContentType,
+  SECTIONS,
 } from "../src/docs.js";
 import { clearHubCache, parseHubUrl, resolveTarget, splitFqcn } from "../src/hub.js";
-import { apiErrorText, apiRequest, clearTokenCache, paginate, SOURCES } from "../src/lib.js";
-import { ansibleMarkup, extractSection, findSpec, formatPluginDoc, formatRoleSpecs, outline } from "../src/render.js";
+import { apiErrorText, apiRequest, caseInsensitiveEnum, clearTokenCache, paginate, SOURCES } from "../src/lib.js";
+import { ansibleMarkup, CONTENT_SECTIONS, extractSection, findSpec, formatPluginDoc, formatRoleSpecs, outline } from "../src/render.js";
 import { clearTarballCache, extractRoleSpecs, readTar, rolesWithSpecFiles } from "../src/tarball.js";
 
 const fixture = async (name) => JSON.parse(await readFile(new URL(`fixtures/${name}`, import.meta.url), "utf8"));
@@ -460,6 +462,18 @@ await test("formatContentDoc reads undocumented plugins from source, merging fra
 
 await test("paginate marks truncation", () => {
   assert.match(paginate("abcdef", 0, 4, "t"), /\[truncated: showing chars 0-4 of 6\. Call again with offset=4/);
+});
+
+await test("caseInsensitiveEnum accepts any case and keeps the enum in the schema", () => {
+  const section = caseInsensitiveEnum(SECTIONS).optional();
+  assert.equal(section.parse("Modules"), "modules");
+  assert.equal(section.parse("DOC_FRAGMENTS"), "doc_fragments");
+  assert.equal(section.parse(undefined), undefined);
+  assert.equal(section.safeParse("nope").success, false);
+  assert.deepEqual(z.toJSONSchema(caseInsensitiveEnum(SECTIONS), { io: "input" }).enum, SECTIONS);
+  const contentSection = caseInsensitiveEnum(CONTENT_SECTIONS).optional().default("all");
+  assert.equal(contentSection.parse("Parameters"), "parameters");
+  assert.equal(contentSection.parse(undefined), "all");
 });
 
 console.log(`ok: ${passed} unit tests passed`);

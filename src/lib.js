@@ -5,6 +5,8 @@
 // Hub: Certified content in "published", Ansible validated content in "validated"; needs an
 // Automation Hub offline token) and galaxy.ansible.com (community Galaxy; public).
 
+import { z } from "zod";
+
 export const TOKEN_URL = "https://sso.redhat.com/auth/realms/redhat-external/protocol/openid-connect/token";
 export const TOKEN_PAGE = "https://console.redhat.com/ansible/automation-hub/token";
 const CLIENT_ID = "cloud-services";
@@ -59,6 +61,12 @@ export async function fetchWithTimeout(url, init = {}, timeoutMs = FETCH_TIMEOUT
 
 let cachedToken = null;
 let tokenExpiry = 0;
+
+// A zod enum that lowercases a string before validating it; the JSON schema still lists the
+// lowercase values
+export function caseInsensitiveEnum(values) {
+  return z.preprocess((value) => (typeof value === "string" ? value.toLowerCase() : value), z.enum(values));
+}
 
 export function hasToken() {
   return Boolean(process.env.CONSOLE_TOKEN);
